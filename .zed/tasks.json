@@ -1,0 +1,17 @@
+[
+  {
+    "label": "flash",
+    "command": "cmake --build --preset Debug --target flash",
+    "allow_concurrent_runs": false,
+  },
+  {
+    "label": "reconfigure",
+    "command": "cmake --preset Debug --fresh",
+    "allow_concurrent_runs": false,
+  },
+  {
+    "label": "serial",
+    "command": "tio /dev/serial/by-id/usb-STMicroelectronics*",
+    "allow_concurrent_runs": false,
+  }
+]

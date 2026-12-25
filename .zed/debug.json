@@ -1,0 +1,16 @@
+[
+  {
+    "label": "STM32: Build, Flash & Debug",
+    "adapter": "GDB",
+    "request": "attach",
+    "gdb_path": "/usr/bin/gdb",
+    "program": "$ZED_WORKTREE_ROOT/build/Debug/Nucleo-Bringup.elf",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "target": "| openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c 'gdb_port pipe' -c 'log_output openocd.log' -c 'init; reset halt'",
+    "build": {
+      "command": "cmake",
+      "args": ["--build", "--preset", "Debug", "--target", "flash"],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    }
+  }
+]
